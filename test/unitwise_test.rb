@@ -26,6 +26,11 @@ describe Unitwise do
     it 'should return false for invalid unit strings' do
       _(Unitwise.valid?('foo')).must_equal false
     end
+    it 'should accept annotations and positive exponents with a plus sign' do
+      ['{a}.rad2{b}', '{e}', '{a}/m', 'm.{a}', '10*+3/ul', 'm+2'].each do |unit|
+        _(Unitwise.valid?(unit)).must_equal true
+      end
+    end
   end
 
   describe 'register' do
