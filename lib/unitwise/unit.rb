@@ -88,7 +88,7 @@ module Unitwise
     # @api public
     def scalar(magnitude = 1)
       terms.reduce(1) do |prod, term|
-        prod * term.scalar(magnitude)
+        prod * Number.rationalize(term.scalar(magnitude))
       end
     end
 
