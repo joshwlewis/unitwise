@@ -13,7 +13,8 @@ module Unitwise
         end
 
         def prefix(mode)
-          new(Prefix.all, mode).alternative
+          matcher = new(Prefix.all, mode).alternative
+          mode == :symbol ? matcher | Parslet::Atoms::Str.new(Prefix::MICRO_SIGN) : matcher
         end
       end
 

@@ -10,6 +10,11 @@ describe Unitwise::Unit do
 
 
   describe "#terms" do
+    it "accepts the micro sign and keeps the UCUM symbol for output" do
+      unit = Unitwise::Unit.new("\u00B5g")
+      _(unit.to_s(:primary_code)).must_equal "ug"
+      _(Unitwise::Unit.new("ug").to_s(:symbol)).must_equal "\u03BCg"
+    end
     it "must be a collection of terms" do
       _(ms2).must_respond_to :terms
       _(ms2.terms).must_be_kind_of Enumerable

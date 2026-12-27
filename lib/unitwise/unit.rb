@@ -148,9 +148,18 @@ module Unitwise
     # @return [Array]
     # @api public
     def aliases
-      [:names, :primary_code, :secondary_code, :symbol].map do |mode|
+      result = [:names, :primary_code, :secondary_code, :symbol].map do |mode|
         to_s(mode)
-      end.uniq
+      end
+      symbol = result.last
+      return result.uniq unless terms.first&.prefix&.symbol == Prefix::GREEK_MU
+
+      if symbol.start_with?(Prefix::GREEK_MU)
+        result << symbol.sub(Prefix::GREEK_MU, Prefix::MICRO_SIGN)
+      elsif symbol.start_with?(Prefix::MICRO_SIGN)
+        result << symbol.sub(Prefix::MICRO_SIGN, Prefix::GREEK_MU)
+      end
+      result.uniq
     end
     memoize :aliases
 
