@@ -37,6 +37,11 @@ describe Unitwise::Measurement do
     it "must convert to a unit of another measurement" do
       _(mph.convert_to(kmh).value).must_almost_equal(96.56064)
     end
+    it "preserves precision when converting a prefixed unit per hour" do
+      rate = Unitwise::Measurement.new(4, "mL/h")
+      _(rate.convert_to("mL/h").value).must_equal 4
+      _(rate.convert_to("mL/min").value).must_equal Rational(1, 15)
+    end
     it "must convert to and from another unit without losing precision" do
       circle = Unitwise::Measurement.new(1, "circle")
       _(circle.to_degree.to_circle).must_equal circle
